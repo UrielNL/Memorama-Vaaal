@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Memorama para Val</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  
+  <div class="aero-backdrop" aria-hidden="true"></div>
+  <div class="bubbles-layer" id="bubbles-layer" aria-hidden="true"></div>
+
+ 
+  <audio id="bg-music" loop preload="auto">
+    <source src="Musica/Nintendo%20Wii%20U%20-%20Mii%20Maker%20Editing%20Mii%20(TV%20+%20Gamepad)%20-%20Tensilly.mp3" type="audio/mpeg" />
+  </audio>
+
+
+  <div class="modal-overlay" id="welcome-modal" role="dialog" aria-modal="true" aria-labelledby="welcome-title">
+    <div class="modal-card glass-panel">
+      <div class="modal-badge">Para ti de uriiiii</div>
+      <h2 id="welcome-title" class="welcome-title">HOLAAA VAAAL ESPERO TE GUSTE ESTE MEMORAMA QUE HICE PARA TIII&lt;3</h2>
+      <div class="modal-actions">
+        <button type="button" class="aero-btn aero-btn-mint aero-btn-large" id="start-btn">
+          Iniciar
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <main class="app-shell">
+ 
+    <section class="board-wrapper glass-panel" aria-label="Tablero del memorama">
+      <div class="memory-grid" id="memory-grid" role="grid" aria-label="Cartas del memorama"></div>
+    </section>
+
+
+    <footer class="bottom-controls glass-panel">
+      <button type="button" class="aero-btn aero-btn-mint" id="restart-peek-btn">
+        Reiniciar con vista rápida
+      </button>
+      <button type="button" class="aero-btn aero-btn-primary" id="give-up-btn">
+        Me rindo
+      </button>
+    </footer>
+  </main>
+  <div class="modal-overlay" id="victory-modal" role="dialog" aria-modal="true" aria-label="Imagen final" hidden>
+    <div class="modal-card modal-card-image-only glass-panel">
+
+
+      <div class="victory-image-frame has-image" id="victory-image-frame">
+        <img id="victory-image" src="Img/ganaste.jpg" alt="¡Ganaste Val! Felicidades <3" />
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" class="aero-btn aero-btn-mint" id="play-again-btn">
+          Jugar otra vez
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

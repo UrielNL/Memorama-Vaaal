@@ -1,0 +1,513 @@
+:root {
+  --aero-text: #12314a;
+  --aero-muted: #3c6482;
+  --glass-bg: rgba(255, 255, 255, 0.54);
+  --glass-border: rgba(255, 255, 255, 0.78);
+  --glass-shadow: 0 12px 34px rgba(18, 68, 114, 0.16);
+  --card-radius: 14px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  height: 100dvh;
+  overflow: hidden;
+  font-family: "Nunito", "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  color: var(--aero-text);
+}
+
+body {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 10px;
+  background-color: #bfe8ff;
+}
+
+/* =================================================================
+   IMAGEN 4: IMAGEN DE FONDO DE TODA LA PÁGINA
+   Cambia url("Img/asadal.jpg") por la ruta de tu imagen de fondo.
+   ================================================================= */
+.aero-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(225, 246, 255, 0.42) 0%,
+      rgba(210, 240, 255, 0.28) 52%,
+      rgba(222, 248, 232, 0.38) 100%
+    ),
+    url("Img/asadal.jpg") center / cover no-repeat;
+  transform: scale(1.02);
+}
+
+/* Capa de burbujas flotantes suaves */
+.bubbles-layer {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.aero-bubble {
+  position: absolute;
+  bottom: -110px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 30% 28%,
+    rgba(255, 255, 255, 0.85) 0%,
+    rgba(255, 255, 255, 0.28) 28%,
+    rgba(165, 228, 255, 0.14) 68%,
+    rgba(255, 255, 255, 0.42) 100%
+  );
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  box-shadow:
+    inset 0 4px 10px rgba(255, 255, 255, 0.65),
+    0 4px 16px rgba(45, 130, 195, 0.12);
+  opacity: 0;
+  animation: bubbleRise var(--dur, 18s) linear var(--delay, 0s) infinite;
+  will-change: transform, opacity;
+}
+
+.aero-bubble::after {
+  content: "";
+  position: absolute;
+  top: 16%;
+  left: 20%;
+  width: 26%;
+  height: 16%;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.78);
+  transform: rotate(-30deg);
+}
+
+@keyframes bubbleRise {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.92);
+    opacity: 0;
+  }
+  10% {
+    opacity: var(--max-opacity, 0.58);
+  }
+  50% {
+    transform: translate3d(var(--sway, 22px), -55vh, 0) scale(1);
+    opacity: var(--max-opacity, 0.58);
+  }
+  90% {
+    opacity: var(--max-opacity, 0.58);
+  }
+  100% {
+    transform: translate3d(calc(var(--sway, 22px) * -0.6), -118vh, 0) scale(1.06);
+    opacity: 0;
+  }
+}
+
+/* Contenedor principal ajustado al 100% de la altura visible */
+.app-shell {
+  width: 100%;
+  max-width: 820px;
+  height: 100%;
+  max-height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+/* Paneles de vidrio Aero */
+.glass-panel {
+  position: relative;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.72) 0%,
+    rgba(242, 250, 255, 0.5) 100%
+  );
+  border: 1.5px solid var(--glass-border);
+  border-radius: 20px;
+  box-shadow:
+    var(--glass-shadow),
+    inset 0 1px 0 rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+/* Botones glossy Frutiger Aero */
+.aero-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 9px 16px;
+  border-radius: 999px;
+  border: 1.5px solid rgba(255, 255, 255, 0.88);
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 800;
+  cursor: pointer;
+  overflow: hidden;
+  transition:
+    transform 0.18s ease,
+    box-shadow 0.18s ease,
+    filter 0.18s ease;
+  user-select: none;
+}
+
+.aero-btn::before {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 6px;
+  right: 6px;
+  height: 46%;
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.72) 0%, rgba(255, 255, 255, 0.08) 100%);
+  pointer-events: none;
+}
+
+.aero-btn:hover {
+  transform: translateY(-1px);
+  filter: brightness(1.04);
+}
+
+.aero-btn:active {
+  transform: translateY(1px);
+}
+
+.aero-btn-primary {
+  color: #ffffff;
+  text-shadow: 0 1px 2px rgba(10, 56, 102, 0.35);
+  background: linear-gradient(180deg, #62cbff 0%, #2b9ae8 54%, #187bd1 100%);
+  box-shadow:
+    0 6px 16px rgba(24, 123, 209, 0.28),
+    inset 0 -2px 4px rgba(12, 69, 128, 0.25);
+}
+
+.aero-btn-mint {
+  color: #0e4437;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.55);
+  background: linear-gradient(180deg, #a8f5df 0%, #57d8b5 54%, #35bd98 100%);
+  box-shadow:
+    0 6px 16px rgba(42, 168, 134, 0.24),
+    inset 0 -2px 4px rgba(20, 102, 80, 0.18);
+}
+
+.aero-btn-large {
+  padding: 13px 34px;
+  font-size: 1.08rem;
+}
+
+/* Tablero del memorama ocupa el espacio restante sin desbordar */
+.board-wrapper {
+  flex: 1;
+  min-height: 0;
+  padding: 12px;
+  display: flex;
+}
+
+.memory-grid {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-rows: repeat(5, minmax(0, 1fr));
+  gap: 8px;
+  perspective: 1100px;
+}
+
+/* Carta 3D */
+.memory-card {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  border: none;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+  perspective: 900px;
+  border-radius: var(--card-radius);
+  outline: none;
+}
+
+.memory-card:focus-visible .card-inner {
+  box-shadow: 0 0 0 3px rgba(31, 140, 230, 0.55);
+}
+
+.card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  border-radius: var(--card-radius);
+  transform-style: preserve-3d;
+  transition: transform 0.52s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s ease;
+}
+
+.memory-card:not(.is-flipped):not(.is-matched):hover .card-inner {
+  transform: translateY(-2px);
+}
+
+.memory-card.is-flipped .card-inner,
+.memory-card.is-matched .card-inner {
+  transform: rotateY(180deg);
+}
+
+.card-face {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--card-radius);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  overflow: hidden;
+  border: 1.5px solid rgba(255, 255, 255, 0.88);
+  box-shadow:
+    0 4px 12px rgba(17, 66, 110, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+/* Reverso de la tarjeta */
+.card-back {
+  background: #d7e7f2;
+}
+
+.card-back img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.card-back::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.38) 0%,
+    rgba(255, 255, 255, 0.04) 45%,
+    rgba(31, 140, 230, 0.06) 100%
+  );
+  pointer-events: none;
+}
+
+/* Frente de la tarjeta */
+.card-front {
+  transform: rotateY(180deg);
+  background: rgba(255, 255, 255, 0.9);
+  display: flex;
+  flex-direction: column;
+}
+
+.card-front img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.card-name {
+  position: absolute;
+  left: 4px;
+  right: 4px;
+  bottom: 4px;
+  padding: 1px 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.84);
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(6px);
+  font-size: 0.64rem;
+  font-weight: 800;
+  color: var(--aero-text);
+  text-align: center;
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  box-shadow: 0 2px 6px rgba(20, 62, 102, 0.12);
+}
+
+/* Efecto cuando un par coincide */
+.memory-card.is-matched {
+  cursor: default;
+}
+
+.memory-card.is-matched .card-front {
+  border-color: #79f2c8;
+  box-shadow:
+    0 0 0 2px rgba(72, 224, 173, 0.55),
+    0 6px 14px rgba(34, 179, 140, 0.24);
+}
+
+.memory-card.just-matched .card-inner {
+  animation: matchPop 0.45s ease;
+}
+
+@keyframes matchPop {
+  0% { transform: rotateY(180deg) scale(1); }
+  50% { transform: rotateY(180deg) scale(1.06); }
+  100% { transform: rotateY(180deg) scale(1); }
+}
+
+/* Barra inferior de controles */
+.bottom-controls {
+  flex-shrink: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 14px;
+}
+
+/* Modales (Bienvenida y Victoria) */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 16px;
+  background: rgba(15, 58, 96, 0.38);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  animation: fadeIn 0.28s ease;
+}
+
+.modal-overlay[hidden] {
+  display: none;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.modal-card {
+  width: 100%;
+  max-width: 460px;
+  padding: 24px 20px 20px;
+  text-align: center;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.9) 0%,
+    rgba(229, 246, 255, 0.82) 100%
+  );
+  animation: modalRise 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.modal-card-image-only {
+  max-width: 400px;
+  padding: 16px;
+}
+
+@keyframes modalRise {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.modal-badge {
+  display: inline-block;
+  padding: 5px 14px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #b5f8e3 0%, #6ee4c0 100%);
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  color: #0e4a3b;
+  font-size: 0.78rem;
+  font-weight: 800;
+  margin-bottom: 12px;
+}
+
+.modal-card h2 {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 800;
+}
+
+.welcome-title {
+  font-size: 1.32rem !important;
+  line-height: 1.35;
+  margin: 4px 0 6px !important;
+}
+
+.victory-image-frame {
+  position: relative;
+  width: 100%;
+  border-radius: 18px;
+  overflow: hidden;
+  border: 2px solid rgba(255, 255, 255, 0.92);
+  box-shadow: 0 8px 24px rgba(18, 68, 114, 0.16);
+}
+
+#victory-image {
+  display: block;
+  width: 100%;
+  max-height: 62dvh;
+  object-fit: contain;
+  background: #bfe6ff;
+}
+
+.modal-actions {
+  margin-top: 14px;
+  display: flex;
+  justify-content: center;
+}
+
+/* Ajuste específico para celular en vertical (5 columnas x 6 filas = 30 cartas sin scroll) */
+@media (max-width: 740px) {
+  :root {
+    --card-radius: 10px;
+  }
+
+  body {
+    padding: 8px;
+  }
+
+  .app-shell {
+    gap: 8px;
+  }
+
+  .board-wrapper {
+    padding: 8px;
+  }
+
+  .memory-grid {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-rows: repeat(6, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  .card-name {
+    font-size: 0.55rem;
+    left: 2px;
+    right: 2px;
+    bottom: 2px;
+    padding: 1px 3px;
+  }
+
+  .bottom-controls {
+    padding: 8px 10px;
+    gap: 8px;
+  }
+
+  .aero-btn {
+    padding: 8px 13px;
+    font-size: 0.8rem;
+  }
+}
